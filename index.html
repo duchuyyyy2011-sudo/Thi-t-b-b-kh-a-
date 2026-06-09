@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HỆ THỐNG ĐÃ BỊ VÔ HIỆU HÓA</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d0d0d;
+            color: #ff0000;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        /* Hiệu ứng rung cho toàn bộ màn hình */
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .container {
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 40px;
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 20px #ff0000;
+            animation: shake 0.5s infinite;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 20px; text-shadow: 2px 2px #550000; }
+        p { font-size: 1.2rem; line-height: 1.6; }
+        .highlight { color: #ffff00; font-weight: bold; font-size: 1.5rem; }
+
+        /* Style cho icon virus bay */
+        .virus {
+            position: absolute;
+            font-size: 30px;
+            pointer-events: none;
+            z-index: 1;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>THIẾT BỊ ĐÃ BỊ VÔ HIỆU HÓA ☠️</h1>
+        <p>Toàn bộ dữ liệu của bạn đã được mã hóa.</p>
+        <p>Vui lòng chuyển tiền cho <span class="highlight">Triệu Đi Mid</span> để nhận khóa giải mã.</p>
+        <p style="font-size: 0.8rem; margin-top: 30px;">Thời gian còn lại: 00:59:59</p>
+    </div>
+
+    <script>
+        const virusIcons = ['☠️', '☣️', '🦠', '👾', '⚠️', '💀'];
+        const numViruses = 30;
+
+        for (let i = 0; i < numViruses; i++) {
+            createVirus();
+        }
+
+        function createVirus() {
+            const virus = document.createElement('div');
+            virus.className = 'virus';
+            virus.innerText = virusIcons[Math.floor(Math.random() * virusIcons.length)];
+            
+            // Vị trí ngẫu nhiên ban đầu
+            let x = Math.random() * window.innerWidth;
+            let y = Math.random() * window.innerHeight;
+            
+            // Tốc độ và hướng ngẫu nhiên
+            let dx = (Math.random() - 0.5) * 4;
+            let dy = (Math.random() - 0.5) * 4;
+
+            document.body.appendChild(virus);
+
+            function move() {
+                x += dx;
+                y += dy;
+
+                // Va chạm cạnh màn hình
+                if (x <= 0 || x >= window.innerWidth - 30) dx *= -1;
+                if (y <= 0 || y >= window.innerHeight - 30) dy *= -1;
+
+                virus.style.left = x + 'px';
+                virus.style.top = y + 'px';
+
+                requestAnimationFrame(move);
+            }
+            move();
+        }
+    </script>
+</body>
+          </html>
